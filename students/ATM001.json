@@ -1,0 +1,20 @@
+
+{
+  "studentId": "ATM001",
+  "password": "ChangeThisPassword123",
+  "name": "Student Name",
+  "program": "IB Mathematics",
+  "sessions": [
+    {
+      "title": "Algebra and Basics of Functions",
+      "subject": "Mathematics",
+      "grade": "9",
+      "date": "2026-12-27",
+      "description": "Study algebraic expressions, equations and the basics of functions.",
+      "sessionUrl": "https://worksheets.atm.eduspace.work/IB/Mathematics/9/session/algebra-functions/",
+      "workbookUrl": "https://worksheets.atm.eduspace.work/IB/Mathematics/9/algebra-functions.pdf",
+      "solutionUrl": "https://worksheets.atm.eduspace.work/IB/Mathematics/9/solutions/algebra-functions/"
+    }
+  ]
+}
+

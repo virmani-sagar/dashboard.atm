@@ -1,0 +1,502 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard | Any Time Mentor</title>
+<style>
+:root {
+  --primary: #0756b5;
+  --navy: #172554;
+  --bg: #f1f5f9;
+  --border: #dbe3ef;
+  --muted: #64748b;
+  --green: #15803d;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: #1e293b;
+}
+header {
+  background: var(--navy);
+  color: white;
+  padding: 20px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+header h1 { margin: 0; font-size: 23px; }
+header p { margin: 5px 0 0; color: #cbd5e1; font-size: 13px; }
+.header-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.header-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  border: 1px solid #64748b;
+  padding: 9px 12px;
+  border-radius: 6px;
+}
+main {
+  width: min(1150px, 94%);
+  margin: 28px auto;
+}
+.panel, .session-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+h2 { color: var(--navy); margin-top: 0; }
+.muted { color: var(--muted); font-size: 13px; line-height: 1.6; }
+.login-wrap {
+  max-width: 430px;
+  margin: 55px auto;
+}
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 13px;
+  margin: 15px 0 7px;
+}
+input[type="text"], input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 15px;
+}
+button, .button {
+  display: inline-block;
+  border: 0;
+  border-radius: 6px;
+  padding: 11px 15px;
+  background: var(--primary);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+button:hover, .button:hover { opacity: .88; }
+.secondary {
+  background: #eaf2ff;
+  color: var(--primary);
+}
+.logout {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.error {
+  color: #b91c1c;
+  font-size: 13px;
+  margin-top: 12px;
+}
+.hidden { display: none !important; }
+.student-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+.student-summary h2 { margin-bottom: 5px; }
+.session-card h3 {
+  color: var(--navy);
+  margin: 0 0 8px;
+}
+.session-meta {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+.resource-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 15px 0;
+}
+.resource-links a {
+  text-decoration: none;
+  border: 1px solid var(--border);
+  color: var(--primary);
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.resource-links a:hover { background: #eff6ff; }
+.submission {
+  border-top: 1px solid var(--border);
+  margin-top: 18px;
+  padding-top: 16px;
+}
+.file-input {
+  width: 100%;
+  padding: 12px;
+  background: #f8fafc;
+  border: 1px dashed #94a3b8;
+  border-radius: 6px;
+}
+.file-name {
+  margin: 8px 0;
+  font-size: 13px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.notice {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+  padding: 13px;
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+footer {
+  text-align: center;
+  background: white;
+  border-top: 1px solid var(--border);
+  padding: 23px 12px;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 45px;
+}
+footer strong { color: var(--navy); }
+footer .credit { margin-top: 7px; font-size: 12px; }
+footer .credit strong { color: var(--primary); }
+@media(max-width:600px) {
+  header { padding: 17px 4%; }
+  main { width: 94%; margin-top: 16px; }
+  .panel, .session-card { padding: 17px; }
+  .resource-links { flex-direction: column; }
+  .resource-links a { text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1 id="brandName">Any Time Mentor</h1>
+    <p>Student Dashboard · Learn · Practise · Improve</p>
+  </div>
+  <nav class="header-links">
+    <a id="mainSiteLink" href="https://atm.eduspace.work/" target="_blank" rel="noopener">ATM Website</a>
+    <a id="secondSiteLink" href="https://anytimementorr.com" target="_blank" rel="noopener">AnyTimeMentor</a>
+    <a id="workspaceLink" href="https://workspace.atm.eduspace.work/" target="_blank" rel="noopener">Student Workspace</a>
+  </nav>
+</header>
+
+<main>
+
+  <section id="loginSection" class="login-wrap panel">
+    <h2>Student Login</h2>
+    <p class="muted">Enter the student ID and password provided by your mentor.</p>
+
+    <form id="loginForm">
+      <label for="studentId">Student ID</label>
+      <input type="text" id="studentId" autocomplete="username" required>
+
+      <label for="studentPassword">Password</label>
+      <input type="password" id="studentPassword" autocomplete="current-password" required>
+
+      <button type="submit" style="width:100%;margin-top:20px">Sign in</button>
+      <div id="loginError" class="error" role="alert"></div>
+    </form>
+  </section>
+
+  <section id="dashboardSection" class="hidden">
+
+    <div class="panel student-summary">
+      <div>
+        <h2 id="welcomeMessage">Welcome</h2>
+        <div class="muted" id="studentDetails"></div>
+      </div>
+      <button class="logout" id="logoutButton">Sign out</button>
+    </div>
+
+    <div class="notice">
+      <strong>How to complete your workbook</strong><br>
+      1. Open the workbook PDF from a session below.<br>
+      2. Open the Student Workspace and upload the PDF there.<br>
+      3. Write your answers, then download your completed PDF.<br>
+      4. Return here and select your completed PDF to prepare an email submission.
+    </div>
+
+    <div class="panel">
+      <h2>Your Sessions</h2>
+      <p class="muted">Access the lesson, workbook and solutions assigned to you.</p>
+    </div>
+
+    <div id="sessionsContainer"></div>
+
+    <div id="noSessions" class="panel hidden">
+      No sessions have been added to your account yet. Please contact your mentor.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>Any Time Mentor</strong>
+  <div>Student Dashboard</div>
+  <div class="credit">Powered by <strong>openEd Labs</strong></div>
+</footer>
+
+<script>
+"use strict";
+
+let appConfig = null;
+let currentStudent = null;
+
+const loginSection = document.getElementById("loginSection");
+const dashboardSection = document.getElementById("dashboardSection");
+const loginForm = document.getElementById("loginForm");
+const loginError = document.getElementById("loginError");
+
+async function loadConfig() {
+  try {
+    const response = await fetch("./config.json", { cache: "no-store" });
+    if (!response.ok) throw new Error("Could not load config.json");
+
+    appConfig = await response.json();
+
+    document.getElementById("brandName").textContent =
+      appConfig.brandName || "Any Time Mentor";
+
+    document.getElementById("mainSiteLink").href =
+      appConfig.mainWebsite;
+
+    document.getElementById("secondSiteLink").href =
+      appConfig.secondaryWebsite;
+
+    document.getElementById("workspaceLink").href =
+      appConfig.workspace;
+
+  } catch (error) {
+    console.error(error);
+    loginError.textContent =
+      "Dashboard configuration could not be loaded. Please try again later.";
+    loginForm.querySelector("button").disabled = true;
+  }
+}
+
+loginForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  if (!appConfig) {
+    loginError.textContent = "Dashboard is still loading. Please try again.";
+    return;
+  }
+
+  loginError.textContent = "";
+
+  const studentId = document.getElementById("studentId").value.trim();
+  const password = document.getElementById("studentPassword").value;
+
+  if (!studentId || !password) {
+    loginError.textContent = "Enter both your student ID and password.";
+    return;
+  }
+
+  try {
+    const safeId = encodeURIComponent(studentId);
+    const response = await fetch(
+      `./students/${safeId}.json`,
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+      throw new Error("Student account not found.");
+    }
+
+    const student = await response.json();
+
+    if (student.studentId !== studentId ||
+        student.password !== password) {
+      throw new Error("Incorrect student ID or password.");
+    }
+
+    currentStudent = student;
+    showDashboard(student);
+
+  } catch (error) {
+    loginError.textContent =
+      error.message === "Student account not found."
+        ? "Student account not found. Check your student ID."
+        : "Login failed. Check your student ID and password.";
+  }
+});
+
+function showDashboard(student) {
+  loginSection.classList.add("hidden");
+  dashboardSection.classList.remove("hidden");
+
+  document.getElementById("welcomeMessage").textContent =
+    "Welcome, " + (student.name || "Student");
+
+  document.getElementById("studentDetails").textContent =
+    `Student ID: ${student.studentId}` +
+    (student.program ? ` · Programme: ${student.program}` : "");
+
+  renderSessions(student.sessions || []);
+}
+
+function renderSessions(sessions) {
+  const container = document.getElementById("sessionsContainer");
+  container.innerHTML = "";
+
+  document.getElementById("noSessions").classList.toggle(
+    "hidden",
+    sessions.length > 0
+  );
+
+  sessions.forEach((session, index) => {
+    const card = document.createElement("article");
+    card.className = "session-card";
+
+    const title = document.createElement("h3");
+    title.textContent = session.title || `Session ${index + 1}`;
+
+    const meta = document.createElement("div");
+    meta.className = "session-meta";
+    meta.textContent = [
+      session.subject,
+      session.grade ? `Grade ${session.grade}` : "",
+      session.date || ""
+    ].filter(Boolean).join(" · ");
+
+    const description = document.createElement("p");
+    description.className = "muted";
+    description.textContent = session.description || "";
+
+    const links = document.createElement("div");
+    links.className = "resource-links";
+
+    addResourceLink(links, "Open Session", session.sessionUrl);
+    addResourceLink(links, "Download Workbook PDF", session.workbookUrl);
+    addResourceLink(links, "View Solutions", session.solutionUrl);
+
+    const submission = document.createElement("div");
+    submission.className = "submission";
+
+    const heading = document.createElement("strong");
+    heading.textContent = "Submit your completed workbook";
+
+    const instructions = document.createElement("p");
+    instructions.className = "muted";
+    instructions.textContent =
+      "Select the completed PDF you downloaded from Student Workspace.";
+
+    const fileInput = document.createElement("input");
+    fileInput.type = "file";
+    fileInput.accept = ".pdf,application/pdf";
+    fileInput.className = "file-input";
+    fileInput.setAttribute("aria-label", "Select completed workbook PDF");
+
+    const fileName = document.createElement("div");
+    fileName.className = "file-name";
+    fileName.textContent = "No file selected.";
+
+    const sendButton = document.createElement("button");
+    sendButton.textContent = "Prepare Email Submission";
+    sendButton.disabled = true;
+
+    let selectedFile = null;
+
+    fileInput.addEventListener("change", function() {
+      selectedFile = fileInput.files[0] || null;
+
+      if (selectedFile && selectedFile.type !== "application/pdf") {
+        selectedFile = null;
+        fileInput.value = "";
+        fileName.textContent = "Please select a PDF file.";
+        sendButton.disabled = true;
+        return;
+      }
+
+      fileName.textContent = selectedFile
+        ? `Selected: ${selectedFile.name}`
+        : "No file selected.";
+
+      sendButton.disabled = !selectedFile;
+    });
+
+    sendButton.addEventListener("click", function() {
+      if (!selectedFile) return;
+
+      const email = appConfig.submissionEmail || "";
+
+      if (!email || email.includes("REPLACE_WITH")) {
+        alert("The submission email has not been configured. Please contact your mentor.");
+        return;
+      }
+
+      const subject = encodeURIComponent(
+        `Workbook Submission - ${student.studentId} - ${session.title || "Session"}`
+      );
+
+      const body = encodeURIComponent(
+        `Hello Any Time Mentor,\n\n` +
+        `Please find my completed workbook submission.\n\n` +
+        `Student: ${student.name || ""}\n` +
+        `Student ID: ${student.studentId}\n` +
+        `Session: ${session.title || ""}\n` +
+        `File to attach: ${selectedFile.name}\n\n` +
+        `I will attach my completed PDF to this email.\n\nRegards,\n${student.name || "Student"}`
+      );
+
+      alert(
+        "Your email application will open. Attach the selected PDF manually before sending."
+      );
+
+      window.location.href =
+        `mailto:${encodeURIComponent(email)}?subject=${subject}&body=${body}`;
+    });
+
+    submission.append(
+      heading,
+      instructions,
+      fileInput,
+      fileName,
+      sendButton
+    );
+
+    card.append(title, meta, description, links, submission);
+    container.appendChild(card);
+  });
+}
+
+function addResourceLink(container, label, url) {
+  if (!url) return;
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.textContent = label;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  container.appendChild(link);
+}
+
+document.getElementById("logoutButton").addEventListener("click", function() {
+  currentStudent = null;
+  dashboardSection.classList.add("hidden");
+  loginSection.classList.remove("hidden");
+  loginForm.reset();
+  loginError.textContent = "";
+});
+
+loadConfig();
+</script>
+
+</body>
+</html>
+
