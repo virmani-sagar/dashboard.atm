@@ -1,7 +1,7 @@
 
 {
   "studentId": "ATM001",
-  "password": "ChangeThisPassword123",
+  "password": "Password123",
   "name": "Student Name",
   "program": "IB Mathematics",
   "sessions": [
